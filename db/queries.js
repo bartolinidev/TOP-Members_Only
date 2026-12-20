@@ -1,6 +1,6 @@
 const pool = require('./pool');
 
-const allMessages = async () => {
+const getMessages = async () => {
   const { rows } = await pool.query(`
     SELECT 
       id,
@@ -14,5 +14,5 @@ const allMessages = async () => {
 };
 
 module.exports = {
-  allMessages,
+  getMessages,
 };
