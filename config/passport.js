@@ -4,7 +4,13 @@ const bcrypt = require('bcryptjs');
 const db = require('../db/queries');
 
 // Setting up the LocalStrategy
-const strategy = new LocalStrategy(async (username, password, done) => {
+const formFields = {
+  // Passport recognizes fields named 'username' & 'password' automatically, this object can be skipped in such case and not passed as an argument in new LocalStrategy invocation - this is just for drill the technique
+  usernameField: 'username',
+  passwordField: 'password',
+};
+
+const verifyCallback = async (username, password, done) => {
   username = username.trim().toLowerCase();
   try {
     const rows = await db.getUserByUsername({ username });
@@ -23,7 +29,9 @@ const strategy = new LocalStrategy(async (username, password, done) => {
   } catch (err) {
     return done(err);
   }
-});
+};
+
+const strategy = new LocalStrategy(formFields, verifyCallback);
 
 passport.use(strategy);
 
@@ -35,7 +43,8 @@ passport.serializeUser((user, done) => {
 passport.deserializeUser(async (id, done) => {
   try {
     const rows = await db.getUserById({ id });
-    const user = rows[0];
+    // Change for null if user doesn't exist (is undefined)
+    const user = rows[0] || null;
 
     done(null, user);
   } catch (err) {
