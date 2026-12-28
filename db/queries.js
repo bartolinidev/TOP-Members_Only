@@ -33,8 +33,24 @@ const getUserById = async ({ id }) => {
   return rows;
 };
 
+const createUser = async ({
+  username,
+  is_member = false,
+  is_admin = false,
+  password,
+}) => {
+  username = username.trim().toLowerCase();
+  await pool.query(
+    `
+  INSERT INTO users (username, is_member, is_admin, password) VALUES ($1, $2, $3, $4)
+  `,
+    [username, is_member, is_admin, password],
+  );
+};
+
 module.exports = {
   getMessages,
   getUserByUsername,
   getUserById,
+  createUser,
 };
