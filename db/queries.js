@@ -39,13 +39,16 @@ const createUser = async ({
   is_admin = false,
   password,
 }) => {
-  username = username.trim().toLowerCase();
-  await pool.query(
+  const { rows } = await pool.query(
     `
-  INSERT INTO users (username, is_member, is_admin, password) VALUES ($1, $2, $3, $4)
+  INSERT INTO users (username, is_member, is_admin, password)
+  VALUES ($1, $2, $3, $4)
+  RETURNING id, username, is_member, is_admin
   `,
     [username, is_member, is_admin, password],
   );
+
+  return rows[0];
 };
 
 module.exports = {
