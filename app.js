@@ -5,6 +5,7 @@ const session = require('express-session');
 const passport = require('passport');
 require('dotenv').config();
 const indexRouter = require('./routes/indexRouter');
+const signUpRouter = require('./routes/signUpRouter');
 
 // Static paths
 
@@ -55,6 +56,7 @@ app.use((req, res, next) => {
 // Routes
 
 app.use('/', indexRouter);
+app.use('/sign-up', signUpRouter);
 
 // Catch-all (Custom 404 for unmatched routes)
 app.use((req, res) => {
