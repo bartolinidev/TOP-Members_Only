@@ -1,0 +1,23 @@
+<header>
+  <div class="container">
+    <div class="header-container">
+      <nav>
+        <a href="/dashboard" title="Dashboard" aria-label="Go to Dashboard">
+          <%- include('icons/hotel') %></a
+        >
+      </nav>
+      Rooms Inventory
+      <button
+        class="modal-btn"
+        title="Key to Symbols"
+        aria-label="Key to symbols"
+        command="show-modal"
+        commandfor="key-to-symbols"
+      >
+        <%- include('icons/info') %>
+      </button>
+    </div>
+  </div>
+</header>
+
+<%- include('dialogKeyToSymbols') %>

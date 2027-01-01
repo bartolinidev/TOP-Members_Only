@@ -1,0 +1,15 @@
+<footer>
+  <div class="container">
+    <a
+      href="https://github.com/bartolinidev"
+      target="_blank"
+      rel="noopener noreferrer"
+      ><span>&copy; <span id="year"></span> Bartłomiej Balcerzak</span>
+      <%- include('../partials/icons/github') %></a
+    >
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
