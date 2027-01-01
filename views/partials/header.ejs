@@ -2,22 +2,13 @@
   <div class="container">
     <div class="header-container">
       <nav>
-        <a href="/dashboard" title="Dashboard" aria-label="Go to Dashboard">
-          <%- include('icons/hotel') %></a
-        >
+        <a href="/" title="" aria-label="">Home</a>
       </nav>
-      Rooms Inventory
-      <button
-        class="modal-btn"
-        title="Key to Symbols"
-        aria-label="Key to symbols"
-        command="show-modal"
-        commandfor="key-to-symbols"
-      >
-        <%- include('icons/info') %>
-      </button>
+
+      <div class="header-btns-container">
+        <button class="login-btn">Login</button>
+        <button class="signup-btn">Signup</button>
+      </div>
     </div>
   </div>
 </header>
-
-<%- include('dialogKeyToSymbols') %>
