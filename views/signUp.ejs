@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('./partials/head') %>
+  <body>
+    <%- include('./partials/header') %>
+    <main>
+      <div class="container">
+        <h1><%= title %></h1>
+        <section class="forms-container">
+          <%- include('./partials/errorsList') %>
+          <form action="/sign-up" method="post" novalidate>
+            <fieldset>
+              <legend>Username</legend>
+              <input
+                type="text"
+                id="username"
+                name="username"
+                minlength="3"
+                maxlength="30"
+                required
+                autocomplete="username"
+                value="<%= typeof username !== 'undefined' ? username : '' %>"
+              />
+            </fieldset>
+
+            <fieldset>
+              <legend>Password</legend>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                minlength="1"
+                required
+                autocomplete="new-password"
+              />
+            </fieldset>
+
+            <fieldset>
+              <legend>Repeat password</legend>
+              <input
+                type="password"
+                id="repeat-password"
+                name="repeat-password"
+                minlength="1"
+                required
+                autocomplete="new-password"
+              />
+            </fieldset>
+
+            <button type="submit" class="confirm-btn">Create user</button>
+          </form>
+        </section>
+      </div>
+    </main>
+    <%- include('./partials/footer') %>
+  </body>
+</html>
